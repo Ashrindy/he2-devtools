@@ -29,14 +29,18 @@ namespace ui::operation_modes::modes::dvscene_editor {
 			type = GetElementName(elemId);
 		}
 
+#ifdef _DEBUG
 		snprintf(nodeName, sizeof(nodeName), "%s (%s) - %zx", node->name, type, (size_t)node);
+#else
+		snprintf(nodeName, sizeof(nodeName), "%s (%s)", node->name, type);
+#endif
 
 		bool isOpen = false;
 
 		if(node->childNodes.size() == 0)
 			ImGui::TreeNodeEx(nodeName, nodeFlags | ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen);
 		else
-			isOpen = ImGui::TreeNodeEx(nodeName, nodeFlags);;
+			isOpen = ImGui::TreeNodeEx(nodeName, nodeFlags);
 
         if (ImGui::IsItemClicked(ImGuiMouseButton_Left))
 			selectionBehavior->Select(selection);

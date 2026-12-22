@@ -51,7 +51,11 @@ namespace ui::operation_modes::modes::dvscene_editor {
 		char sceneName[400];
 
 		if (context.goDVSC != nullptr)
+#ifdef _DEBUG
 			snprintf(sceneName, sizeof(sceneName), "%s - %zx", context.goDVSC->cutsceneName.c_str(), reinterpret_cast<size_t>(&*context.goDVSC));
+#else
+			snprintf(sceneName, sizeof(sceneName), "%s", context.goDVSC->cutsceneName.c_str());
+#endif
 		else
 			strcpy_s(sceneName, "none");
 
@@ -59,7 +63,11 @@ namespace ui::operation_modes::modes::dvscene_editor {
 			for (auto* obj : hh::game::GameManager::GetInstance()->objects)
 				if (obj->objectClass == hh::dv::DvSceneControl::GetClass()) {
 					auto* dvsc = reinterpret_cast<hh::dv::DvSceneControl*>(obj);
+#ifdef _DEBUG
 					snprintf(sceneName, sizeof(sceneName), "%s - %zx", dvsc->cutsceneName.c_str(), reinterpret_cast<size_t>(obj));
+#else
+					snprintf(sceneName, sizeof(sceneName), "%s", dvsc->cutsceneName.c_str());
+#endif
 					if (ImGui::Selectable(sceneName, obj == context.goDVSC)) {
 						GetBehavior<SelectionBehavior<Context>>()->DeselectAll();
 
@@ -121,6 +129,6 @@ namespace ui::operation_modes::modes::dvscene_editor {
 
 	PanelTraits SceneSettings::GetPanelTraits() const
 	{
-		return { "Scene Settings", ImVec2(ImGui::GetMainViewport()->WorkSize.x-250, ImGui::GetMainViewport()->WorkSize.y - 200), ImVec2(250, 200) };
+		return { "Scene Settings", ImVec2(ImGui::GetMainViewport()->WorkSize.x - 250, ImGui::GetMainViewport()->WorkSize.y - 200), ImVec2(250, 200) };
 	}
 }
