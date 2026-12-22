@@ -19,8 +19,8 @@ namespace ui::operation_modes::modes::dvscene_editor {
 		if(ImGui::TreeNode("Animations")){
             for(auto i = 0; i < data->activeAnimationsCount; i++){
                 auto& x = data->animations[i];
-                char buffer[68];
-                snprintf(buffer, sizeof(buffer), "%s##%s", x.fileName, i);
+                char buffer[0x50];
+                snprintf(buffer, sizeof(buffer), "%s###%00d", x.fileName, i);
                 if(ImGui::TreeNode(buffer)){
                     int curAnmType = static_cast<int>(x.animType)-1;
                     if (changed |= ImGui::Combo("Animation Type", &curAnmType, animationTypeNames, 4))
